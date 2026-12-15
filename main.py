@@ -22,6 +22,8 @@ from _heapq import heapify, heappop
 from json import loads
 from operator import itemgetter
 
+from solver_lib import answer_text
+
 _SEP = bytes.maketrans(b" \n", b",,")
 
 
@@ -96,7 +98,7 @@ def main():
         data = f.read()
     answer = solve(data)
     with open(os.path.join(out, name[:-2] + "out"), "w") as f:
-        f.write(f"{answer}\n")
+        f.write(answer_text(answer))
 
 
 if __name__ == "__main__":

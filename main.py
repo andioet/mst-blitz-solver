@@ -89,14 +89,14 @@ def solve(data):
 
 
 def main():
-    inp = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
-    out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    inp = os.getenv("MAKEFUN_INPUT_DIR", "/input")
+    out = os.getenv("MAKEFUN_OUTPUT_DIR", "/output")
     name = os.listdir(inp)[0]
     with open(os.path.join(inp, name), "rb") as f:
         data = f.read()
     answer = solve(data)
     with open(os.path.join(out, name[:-2] + "out"), "w") as f:
-        f.write(str(answer) + "\n")
+        f.write(f"{answer}\n")
 
 
 if __name__ == "__main__":
